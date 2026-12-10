@@ -72,6 +72,6 @@ export const invitation = {
   },
 
   // Google Apps Script Web App URL that writes RSVPs & wishes to Google Sheets.
-  // Paste the deployed URL here (or set NEXT_PUBLIC_GOOGLE_SCRIPT_URL on your host).
-  googleScriptUrl: process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL || "",
+  googleScriptUrl:
+    "https://script.google.com/macros/s/AKfycbzqXRp-ppFzm1MmkvFbzc_IgIKUfTo_l2oZKL2MpwZuKKo18Ux89zIA9AK10U0fK4IzNA/exec",
 };

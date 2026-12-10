@@ -26,6 +26,6 @@ Photos live in `public/a`, decorative art in `public/eucalyptus-seal`.
 1. Open the spreadsheet → Extensions → Apps Script, paste `google-apps-script/Code.gs`, save.
 2. Run `setup` once (creates the **RSVP** and **Wishes** sheets with headers).
 3. Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone).
-4. Put the `/exec` URL in `googleScriptUrl` in `app/data.ts`, or set `NEXT_PUBLIC_GOOGLE_SCRIPT_URL` on your host.
+4. Put the `/exec` URL in `googleScriptUrl` in `app/data.ts` (already set to the live deployment).
 
 Wishes are saved to the sheet only; they are not shown on the website.
