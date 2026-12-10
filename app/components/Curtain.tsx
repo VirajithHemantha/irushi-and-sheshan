@@ -8,7 +8,7 @@ import { C, F, invitation as inv } from "../data";
 const shadow = "0 1px 10px rgba(255,253,248,0.9)";
 const ease = [0.65, 0, 0.35, 1] as const;
 
-export default function Curtain({ open, onOpen }: { open: boolean; onOpen: () => void }) {
+export default function Curtain({ open, onOpen, guest }: { open: boolean; onOpen: () => void; guest?: string }) {
   // lock page scroll while the curtain is closed
   useEffect(() => {
     document.documentElement.style.overflow = open ? "" : "hidden";
@@ -29,7 +29,7 @@ export default function Curtain({ open, onOpen }: { open: boolean; onOpen: () =>
         >
           <motion.div
             className="absolute inset-0"
-            style={{ background: "radial-gradient(ellipse at center, #FBF8F1, #E9DFCB)" }}
+            style={{ background: "radial-gradient(ellipse at center, #FFFAF6, #F8DCCD)" }}
             exit={{ opacity: 0, transition: { duration: 0.9, delay: 0.5 } }}
           />
           <motion.div
@@ -42,24 +42,24 @@ export default function Curtain({ open, onOpen }: { open: boolean; onOpen: () =>
           <motion.div
             className="absolute left-0 top-0 h-full w-1/2 origin-left overflow-hidden"
             style={{
-              background: "repeating-linear-gradient(90deg, #EFE6D3 0px, #FCF8EF 18px, #EFE6D3 36px, #DDD0B4 56px, #EFE6D3 72px)",
-              boxShadow: "inset -20px 0 40px rgba(120,95,50,0.16), 0 10px 30px rgba(120,95,50,0.2)",
+              background: "repeating-linear-gradient(90deg, #F6DED0 0px, #FFF8F3 18px, #F6DED0 36px, #EBC3AE 56px, #F6DED0 72px)",
+              boxShadow: "inset -20px 0 40px rgba(150,85,60,0.16), 0 10px 30px rgba(150,85,60,0.2)",
             }}
             exit={{ x: "-100%", scaleX: 0.6, transition: { duration: 1.4, ease } }}
           >
-            <div className="absolute inset-0 opacity-50" style={{ background: "repeating-linear-gradient(90deg, transparent 0px, transparent 50px, rgba(120,95,50,0.08) 54px, transparent 62px)" }} />
+            <div className="absolute inset-0 opacity-50" style={{ background: "repeating-linear-gradient(90deg, transparent 0px, transparent 50px, rgba(150,85,60,0.08) 54px, transparent 62px)" }} />
           </motion.div>
 
           {/* right drape */}
           <motion.div
             className="absolute right-0 top-0 h-full w-1/2 origin-right overflow-hidden"
             style={{
-              background: "repeating-linear-gradient(90deg, #EFE6D3 0px, #DDD0B4 16px, #EFE6D3 36px, #FCF8EF 54px, #EFE6D3 72px)",
-              boxShadow: "inset 20px 0 40px rgba(120,95,50,0.16), 0 10px 30px rgba(120,95,50,0.2)",
+              background: "repeating-linear-gradient(90deg, #F6DED0 0px, #EBC3AE 16px, #F6DED0 36px, #FFF8F3 54px, #F6DED0 72px)",
+              boxShadow: "inset 20px 0 40px rgba(150,85,60,0.16), 0 10px 30px rgba(150,85,60,0.2)",
             }}
             exit={{ x: "100%", scaleX: 0.6, transition: { duration: 1.4, ease } }}
           >
-            <div className="absolute inset-0 opacity-50" style={{ background: "repeating-linear-gradient(90deg, transparent 0px, transparent 50px, rgba(120,95,50,0.08) 54px, transparent 62px)" }} />
+            <div className="absolute inset-0 opacity-50" style={{ background: "repeating-linear-gradient(90deg, transparent 0px, transparent 50px, rgba(150,85,60,0.08) 54px, transparent 62px)" }} />
           </motion.div>
 
           {/* centre card */}
@@ -78,11 +78,16 @@ export default function Curtain({ open, onOpen }: { open: boolean; onOpen: () =>
               <p className="mb-4 text-[10px] uppercase tracking-[0.5em]" style={{ fontFamily: F.sans, color: C.gold, textShadow: shadow }}>
                 You&apos;re Invited
               </p>
+              {guest && (
+                <p className="mb-4 leading-tight" style={{ fontFamily: F.script, color: C.gold, fontSize: "clamp(1.7rem,6vw,2.2rem)", textShadow: shadow }}>
+                  Dear {guest}
+                </p>
+              )}
               <h2
                 className="mb-3 uppercase leading-[1.05]"
                 style={{
                   fontFamily: F.deco,
-                  color: C.green,
+                  color: C.primary,
                   fontSize: "clamp(2rem,7vw,2.9rem)",
                   letterSpacing: "0.06em",
                   textShadow: shadow,
@@ -106,7 +111,7 @@ export default function Curtain({ open, onOpen }: { open: boolean; onOpen: () =>
                 aria-label="Open invitation"
                 style={{
                   fontFamily: F.sans,
-                  color: C.green,
+                  color: C.primary,
                   background: "linear-gradient(135deg, #e6d5ae 0%, #D8BE84 42%, #C7A24B 100%)",
                   boxShadow:
                     "0 16px 38px rgba(150, 120, 60, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 0 1px rgba(199, 162, 75, 0.9), 0 0 24px rgba(216, 190, 132, 0.38)",

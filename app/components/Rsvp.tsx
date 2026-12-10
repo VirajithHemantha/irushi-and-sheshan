@@ -4,35 +4,46 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Heart, Send } from "lucide-react";
 import { useState } from "react";
 import { C, F, invitation as inv } from "../data";
+import { sendToSheet } from "../lib/sheets";
 import { Reveal } from "./ui";
 
 const label = "text-[0.68rem] uppercase tracking-[0.18em]";
 const border = "1px solid rgba(199, 162, 75, 0.45)";
 
-export default function Rsvp() {
-  const [name, setName] = useState("");
+export default function Rsvp({ guest }: { guest?: string }) {
+  const [name, setName] = useState(guest ?? "");
   const [attending, setAttending] = useState<boolean | null>(null);
   const [guests, setGuests] = useState(1);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!name.trim()) return setError("Please enter your name.");
     if (attending === null) return setError("Please let us know if you can attend.");
     setError("");
-    // TODO: send { name, attending, guests } to your backend here
-    setSent(true);
+    setSending(true);
+    try {
+      await sendToSheet({ type: "rsvp", name: name.trim(), attending, guests: attending ? guests : 0, invitedAs: guest });
+      setSent(true);
+    } catch (err) {
+      console.error(err);
+      setError("Sorry, we couldn't send your RSVP. Please check your connection and try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
-    <section id="rsvp" className="px-6 py-16 sm:px-7 sm:py-24" style={{ background: "rgba(241, 231, 207, 0.55)" }}>
+    <section id="rsvp" className="px-6 py-16 sm:px-7 sm:py-24" style={{ background: "rgba(248, 220, 205, 0.42)" }}>
       <Reveal className="mx-auto max-w-xl text-center">
         <span className="mb-3 block text-[0.72rem] uppercase tracking-[0.34em]" style={{ fontFamily: F.sans, color: C.gold }}>
           Kindly reply
         </span>
         <h2
           className="mb-4 leading-tight"
-          style={{ fontFamily: F.deco, color: C.green, fontWeight: 600, fontSize: "clamp(1.5rem,3.6vw,2.5rem)", letterSpacing: "0.07em" }}
+          style={{ fontFamily: F.deco, color: C.primary, fontWeight: 600, fontSize: "clamp(1.5rem,3.6vw,2.5rem)", letterSpacing: "0.07em" }}
         >
           WILL YOU <span style={{ color: C.gold }}>JOIN US</span>
         </h2>
@@ -52,7 +63,7 @@ export default function Rsvp() {
             {sent ? (
               <motion.div key="done" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center gap-3 py-6 text-center">
                 <Heart className="h-9 w-9 fill-current" style={{ color: C.gold }} aria-hidden />
-                <p style={{ fontFamily: F.script, color: C.green, fontSize: "2.2rem", lineHeight: 1 }}>Thank you{name ? `, ${name.split(" ")[0]}` : ""}</p>
+                <p style={{ fontFamily: F.script, color: C.primary, fontSize: "2.2rem", lineHeight: 1 }}>Thank you{name ? `, ${name.split(" ")[0]}` : ""}</p>
                 <p style={{ color: C.muted }}>
                   {attending ? `We can't wait to celebrate with you${guests > 1 ? ` and your party of ${guests}` : ""}!` : "You will be missed — thank you for letting us know."}
                 </p>
@@ -94,8 +105,8 @@ export default function Rsvp() {
                           className="flex-1 px-3 py-3.5 text-center transition-colors"
                           style={{
                             borderRadius: 10,
-                            border: on ? `1px solid ${C.green}` : border,
-                            background: on ? C.green : "transparent",
+                            border: on ? `1px solid ${C.primary}` : border,
+                            background: on ? C.primary : "transparent",
                             color: on ? C.cream : C.muted,
                             fontFamily: F.body,
                           }}
@@ -115,7 +126,7 @@ export default function Rsvp() {
                     <CountBtn label="Decrease guest count" onClick={() => setGuests((g) => Math.max(1, g - 1))} disabled={guests <= 1}>
                       -
                     </CountBtn>
-                    <span className="leading-none" style={{ fontFamily: F.serif, color: C.green, fontSize: "2.6rem", minWidth: "3rem", textAlign: "center" }}>
+                    <span className="leading-none" style={{ fontFamily: F.serif, color: C.primary, fontSize: "2.6rem", minWidth: "3rem", textAlign: "center" }}>
                       {guests}
                     </span>
                     <CountBtn label="Increase guest count" onClick={() => setGuests((g) => Math.min(inv.maxGuests, g + 1))} disabled={guests >= inv.maxGuests}>
@@ -132,11 +143,12 @@ export default function Rsvp() {
 
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full py-4 text-[0.8rem] font-semibold uppercase tracking-[0.22em] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
-                  style={{ fontFamily: F.sans, background: "linear-gradient(135deg,#587261,#3E5341)", color: C.cream, boxShadow: "0 14px 30px -12px rgba(47,65,55,0.55)" }}
+                  disabled={sending}
+                  className="inline-flex w-full disabled:cursor-wait disabled:opacity-70 items-center justify-center gap-2.5 rounded-full py-4 text-[0.8rem] font-semibold uppercase tracking-[0.22em] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
+                  style={{ fontFamily: F.sans, background: "linear-gradient(135deg,#C47D64,#9C5A45)", color: C.cream, boxShadow: "0 14px 30px -12px rgba(138,75,57,0.55)" }}
                 >
                   <Send className="h-3.5 w-3.5" aria-hidden />
-                  Send our RSVP
+                  {sending ? "Sending..." : "Send our RSVP"}
                 </button>
               </motion.div>
             )}
@@ -155,7 +167,7 @@ function CountBtn({ label, onClick, disabled, children }: { label: string; onCli
       onClick={onClick}
       disabled={disabled}
       className="grid h-11 w-11 place-items-center rounded-full text-xl transition-all hover:opacity-80 active:scale-90 disabled:cursor-not-allowed disabled:opacity-40"
-      style={{ background: "rgba(74, 97, 81, 0.1)", color: C.green, border: "1px solid rgba(199, 162, 75, 0.5)" }}
+      style={{ background: "rgba(176, 104, 79, 0.1)", color: C.primary, border: "1px solid rgba(199, 162, 75, 0.5)" }}
     >
       {children}
     </button>

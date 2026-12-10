@@ -19,13 +19,13 @@ export function Reveal({ y = 18, delay = 0, ...props }: HTMLMotionProps<"div"> &
 
 export function SectionTitle({ eyebrow, first, accent }: { eyebrow: string; first: string; accent: string }) {
   return (
-    <Reveal className="mb-12 text-center sm:mb-16" style={{ textShadow: "0 0 14px rgba(251,248,241,1), 0 0 4px rgba(251,248,241,1)" }}>
+    <Reveal className="mb-12 text-center sm:mb-16" style={{ textShadow: "0 0 14px rgba(255,250,246,1), 0 0 4px rgba(255,250,246,1)" }}>
       <span className="mb-3 block text-[0.72rem] font-semibold uppercase tracking-[0.34em]" style={{ fontFamily: F.sans, color: "#A8842F" }}>
         {eyebrow}
       </span>
       <h2
         className="leading-tight"
-        style={{ fontFamily: F.deco, fontWeight: 600, color: C.green, fontSize: "clamp(1.5rem,3.6vw,2.5rem)", letterSpacing: "0.07em" }}
+        style={{ fontFamily: F.deco, fontWeight: 600, color: C.primary, fontSize: "clamp(1.5rem,3.6vw,2.5rem)", letterSpacing: "0.07em" }}
       >
         {first} <span style={{ color: C.gold }}>{accent}</span>
       </h2>
@@ -90,7 +90,7 @@ export function Photo({ src, label = "Your photo", small = false, fit = "cover",
     );
   }
   return (
-    <div className="grid h-full w-full place-items-center" style={{ background: "linear-gradient(135deg, #FBF8F1, #EAE0C9)" }}>
+    <div className="grid h-full w-full place-items-center" style={{ background: "linear-gradient(135deg, #FFFAF6, #EAE0C9)" }}>
       <span
         className={`flex flex-col items-center ${small ? "gap-1.5" : "gap-2 text-[0.7rem] uppercase tracking-[0.3em]"}`}
         style={{ fontFamily: F.sans, color: C.gold }}

@@ -1,18 +1,20 @@
 // All invitation content lives here — edit this file to personalise the template.
 
+// Peach, white & gold palette
 export const C = {
-  bg: "#FBF8F1",
-  ink: "#3A4039",
-  green: "#4A6151",
-  greenDark: "#2F4137",
-  greenMid: "#587261",
-  greenDeep: "#3E5341",
-  sage: "#8FA58B",
-  gold: "#C7A24B",
-  goldLight: "#D8BE84",
-  muted: "#79817A",
-  card: "#FFFDF8",
-  cream: "#F6EFDD",
+  bg: "#FFFAF6", // warm white page background
+  ink: "#4A3A35", // body text
+  primary: "#B0684F", // deep peach — headings & accents
+  primaryDark: "#8A4B39",
+  primaryMid: "#C47D64",
+  primaryDeep: "#9C5A45",
+  peach: "#E9A88C", // soft peach accent
+  peachLight: "#F8DCCD",
+  gold: "#C29A4E",
+  goldLight: "#E0C68E",
+  muted: "#8A726B",
+  card: "#FFFFFF",
+  cream: "#FFF5EE",
 };
 
 export const F = {
@@ -25,36 +27,51 @@ export const F = {
 };
 
 export const invitation = {
-  bride: "Nethmi",
-  groom: "Kavindu",
-  initials: ["N", "K"] as const,
-  // ISO date-time with Sri Lanka offset — drives the countdown & calendar links
-  weddingStart: "2027-12-12T09:45:00+05:30",
-  weddingEnd: "2027-12-12T23:30:00+05:30",
-  dateLong: "Sunday, December 12, 2027",
-  dateShort: "12 . 12 . 27",
-  rsvpBy: "Kindly respond by the 15th of November 2027",
+  bride: "Irushi",
+  groom: "Sheshan",
+  brideFull: "Irushi Manodara",
+  groomFull: "Sheshan Dasanayaka",
+  initials: ["I", "S"] as const,
+  brideParents: "Mr. & Mrs. Manodara",
+  groomParents: "Mr. & Mrs. Dasanayaka",
+
+  // ISO date-time with Sri Lanka offset — drives the countdown & calendar links.
+  // TODO: the ceremony time is not confirmed yet — update the times below and `time` in events.
+  weddingStart: "2026-01-18T09:00:00+05:30",
+  weddingEnd: "2026-01-18T23:00:00+05:30",
+  dateLong: "Sunday, January 18, 2026",
+  dateShort: "18 . 01 . 26",
+  rsvpBy: "Kindly respond at your earliest convenience",
   maxGuests: 4,
 
   // Photos (set to null to show the "Your photo" placeholder)
-  heroPhoto: "/photos/hero.webp" as string | null,
-  storyPhoto: "/photos/story.webp" as string | null,
-
+  heroPhoto: "/a/d.jpeg" as string | null,
+  storyPhoto: "/a/c.jpeg" as string | null,
+  storyWidePhoto: "/a/b.jpeg" as string | null,
+  footerPhoto: "/a/a.jpeg" as string | null,
 
   events: [
-    { icon: "rings", title: "PORUWA CEREMONY", time: "9:45 AM", place: "Jetwing Lighthouse, Galle", detail: "Traditional Poruwa ceremony on the Ocean Lawn" },
-    { icon: "utensils", title: "RECEPTION", time: "6:30 PM", place: "Jetwing Lighthouse, Galle", detail: "Dinner, music and dancing in the Ballroom" },
+    {
+      icon: "rings",
+      title: "WEDDING CEREMONY",
+      time: "Time to be announced",
+      place: "Saminro Grand Palace",
+      detail: "Makola, Kiribathgoda",
+    },
   ],
 
   dressCode: {
     title: "Formal / Traditional",
-    text: "Sarees, osariyas and suits in soft sage, olive green, ivory or gold would be lovely.",
-    palette: ["#4A6151", "#8FA58B", "#F8F3EA", "#D8BE84", "#C7A24B"],
+    text: "Sarees, osariyas and suits in soft peach, ivory, white or gold would be lovely.",
+    palette: ["#E9A88C", "#F8DCCD", "#FFFFFF", "#E0C68E", "#C29A4E"],
   },
 
   venue: {
-    name: "Jetwing Lighthouse",
-    address: "Dadella, Galle 80000, Sri Lanka",
+    name: "Saminro Grand Palace",
+    address: "Makola, Kiribathgoda, Sri Lanka",
   },
 
+  // Google Apps Script Web App URL that writes RSVPs & wishes to Google Sheets.
+  // Paste the deployed URL here (or set NEXT_PUBLIC_GOOGLE_SCRIPT_URL on your host).
+  googleScriptUrl: process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL || "",
 };

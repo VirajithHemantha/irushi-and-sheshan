@@ -8,30 +8,32 @@ import Countdown from "./Countdown";
 import Curtain from "./Curtain";
 import Rsvp from "./Rsvp";
 import SaveTheDate from "./SaveTheDate";
+import Wishes from "./Wishes";
 import { archCard, DiamondDivider, Photo, Reveal, RingsIcon, SectionTitle } from "./ui";
 
 const NAV = [
   { id: "hero", label: "Home" },
   { id: "story", label: "Our Story" },
   { id: "events", label: "Details" },
-  { id: "rsvp", label: "RSVP" },
   { id: "venue", label: "Location" },
+  { id: "rsvp", label: "RSVP" },
+  { id: "wishes", label: "Wishes" },
 ];
 
 // [left %, size px, fall s, delay s, sway s, colour, opacity]
 const PETALS: [number, number, number, number, number, string, number][] = [
   [4, 13, 15, 0, 4.5, "#F6F1E6", 0.5],
-  [12, 9, 19, 4, 5.5, "#EFE6D0", 0.4],
+  [12, 9, 19, 4, 5.5, "#F7E7CF", 0.4],
   [22, 16, 13, 7, 4, "#FBF4EA", 0.45],
-  [31, 8, 21, 2, 6, "#E2E9DF", 0.35],
+  [31, 8, 21, 2, 6, "#FBE1D4", 0.35],
   [40, 12, 16, 9, 5, "#F6F1E6", 0.5],
-  [49, 10, 18, 5, 4.5, "#EFE6D0", 0.4],
+  [49, 10, 18, 5, 4.5, "#F7E7CF", 0.4],
   [58, 15, 14, 11, 4, "#FBF4EA", 0.45],
-  [66, 9, 20, 1, 6, "#E2E9DF", 0.35],
+  [66, 9, 20, 1, 6, "#FBE1D4", 0.35],
   [74, 13, 16, 8, 5, "#F6F1E6", 0.5],
-  [82, 8, 22, 3, 5.5, "#EFE6D0", 0.35],
+  [82, 8, 22, 3, 5.5, "#F7E7CF", 0.35],
   [90, 14, 15, 6, 4, "#FBF4EA", 0.45],
-  [96, 10, 18, 10, 5, "#E2E9DF", 0.4],
+  [96, 10, 18, 10, 5, "#FBE1D4", 0.4],
 ];
 
 const mapQuery = encodeURIComponent(`${inv.venue.name}, ${inv.venue.address}`);
@@ -47,7 +49,7 @@ function Initials({ amp }: { amp: string }) {
   );
 }
 
-export default function Invitation() {
+export default function Invitation({ guest }: { guest?: string }) {
   const [opened, setOpened] = useState(false);
   const [active, setActive] = useState("hero");
   const audio = useRef<HTMLAudioElement>(null);
@@ -87,14 +89,14 @@ export default function Invitation() {
         fontSize: 17,
         lineHeight: 1.6,
         backgroundImage:
-          "radial-gradient(1200px 600px at 82% -6%, rgba(199, 162, 75, 0.1), transparent 60%), radial-gradient(900px 520px at -12% 26%, rgba(143, 165, 139, 0.12), transparent 60%)",
+          "radial-gradient(1200px 600px at 82% -6%, rgba(199, 162, 75, 0.1), transparent 60%), radial-gradient(900px 520px at -12% 26%, rgba(233, 168, 140, 0.12), transparent 60%)",
         backgroundRepeat: "no-repeat",
         backgroundAttachment: "fixed",
         isolation: "isolate",
       }}
     >
       <audio ref={audio} src="/eucalyptus-seal/music.mp3" loop preload="auto" />
-      <Curtain open={opened} onOpen={open} />
+      <Curtain open={opened} onOpen={open} guest={guest} />
 
       {/* backdrops */}
       <div
@@ -102,8 +104,8 @@ export default function Invitation() {
         className="pointer-events-none fixed inset-0"
         style={{
           zIndex: -1,
-          backgroundColor: "#F4F1EC",
-          backgroundImage: "linear-gradient(rgba(251, 248, 241, 0.62), rgba(251, 248, 241, 0.62)), url(/eucalyptus-seal/backdrop-floral.webp)",
+          backgroundColor: "#FFF6F0",
+          backgroundImage: "linear-gradient(rgba(255, 250, 246, 0.62), rgba(255, 250, 246, 0.62)), url(/eucalyptus-seal/backdrop-floral.webp)",
           backgroundSize: "cover",
           backgroundPosition: "center top",
         }}
@@ -132,13 +134,13 @@ export default function Invitation() {
       {/* header */}
       <header
         className="sticky top-0 z-[200] grid items-center gap-4 px-5 py-3.5 sm:px-10"
-        style={{ gridTemplateColumns: "1fr auto 1fr", background: "rgba(251, 248, 241, 0.82)", backdropFilter: "blur(10px)", borderBottom: "1px solid rgba(199, 162, 75, 0.28)" }}
+        style={{ gridTemplateColumns: "1fr auto 1fr", background: "rgba(255, 250, 246, 0.82)", backdropFilter: "blur(10px)", borderBottom: "1px solid rgba(199, 162, 75, 0.28)" }}
       >
         <a
           href="#hero"
           aria-label={`${inv.bride} and ${inv.groom}`}
           className="col-[1/-1] justify-self-center leading-none md:col-auto md:justify-self-start"
-          style={{ fontFamily: F.deco, color: C.green, fontSize: "1.4rem", letterSpacing: "0.08em" }}
+          style={{ fontFamily: F.deco, color: C.primary, fontSize: "1.4rem", letterSpacing: "0.08em" }}
         >
           <Initials amp={C.gold} />
         </a>
@@ -150,7 +152,7 @@ export default function Invitation() {
               className="whitespace-nowrap text-[0.74rem] uppercase tracking-[0.22em] transition-colors"
               style={{
                 fontFamily: F.sans,
-                color: active === n.id ? C.green : C.muted,
+                color: active === n.id ? C.primary : C.muted,
                 borderBottom: `1px solid ${active === n.id ? C.gold : "transparent"}`,
                 paddingBottom: 4,
               }}
@@ -169,7 +171,7 @@ export default function Invitation() {
             <motion.div
               className="order-2 flex min-w-0 flex-col items-center gap-5 rounded-[36px] px-5 py-9 text-center sm:px-8 md:order-1"
               style={{
-                background: "radial-gradient(ellipse 115% 92% at 50% 49%, rgba(251,248,241,0.94) 0%, rgba(251,248,241,0.86) 54%, rgba(251,248,241,0) 92%)",
+                background: "radial-gradient(ellipse 115% 92% at 50% 49%, rgba(255,250,246,0.94) 0%, rgba(255,250,246,0.86) 54%, rgba(255,250,246,0) 92%)",
                 backdropFilter: "blur(3px)",
                 WebkitBackdropFilter: "blur(3px)",
               }}
@@ -178,24 +180,48 @@ export default function Invitation() {
               transition={{ duration: 1, delay: 0.9, ease }}
             >
               <span className="text-[0.72rem] font-medium uppercase tracking-[0.34em]" style={{ fontFamily: F.sans, color: C.gold }}>
-                Together with their families
+                Together with their parents
               </span>
-              <h2 className="my-1" style={{ fontFamily: F.deco, color: C.green, lineHeight: 1 }}>
+              <div className="grid w-full max-w-sm grid-cols-2 gap-3 text-center" style={{ fontFamily: F.marcellus, color: C.ink }}>
+                <div>
+                  <span className="block text-[0.62rem] uppercase tracking-[0.24em]" style={{ fontFamily: F.sans, color: C.muted }}>Daughter of</span>
+                  <span className="block text-[0.95rem] tracking-[0.04em]">{inv.brideParents}</span>
+                </div>
+                <div>
+                  <span className="block text-[0.62rem] uppercase tracking-[0.24em]" style={{ fontFamily: F.sans, color: C.muted }}>Son of</span>
+                  <span className="block text-[0.95rem] tracking-[0.04em]">{inv.groomParents}</span>
+                </div>
+              </div>
+              <h2 className="my-1" style={{ fontFamily: F.deco, color: C.primary, lineHeight: 1 }}>
                 <span className="block uppercase tracking-[0.04em]" style={{ fontSize: "clamp(2.6rem, 7vw, 4.6rem)" }}>
                   {inv.bride}
                 </span>
-                <span className="my-1 block" style={{ fontFamily: F.script, color: C.sage, fontSize: "clamp(1.8rem, 4vw, 2.6rem)", textTransform: "none" }}>
+                <span className="my-1 block" style={{ fontFamily: F.script, color: C.peach, fontSize: "clamp(1.8rem, 4vw, 2.6rem)", textTransform: "none" }}>
                   and
                 </span>
                 <span className="block uppercase tracking-[0.04em]" style={{ fontSize: "clamp(2.6rem, 7vw, 4.6rem)" }}>
                   {inv.groom}
                 </span>
               </h2>
-              <p className="max-w-[30ch] text-sm uppercase leading-[1.85] tracking-[0.15em] sm:text-[0.95rem]" style={{ color: C.ink, textWrap: "balance" }}>
-                request the honour of your presence at the celebration of their marriage
-              </p>
+              {guest ? (
+                <div className="flex max-w-[34ch] flex-col items-center gap-1" style={{ textWrap: "balance" }}>
+                  <span className="text-sm uppercase tracking-[0.15em] sm:text-[0.95rem]" style={{ color: C.ink }}>
+                    We cordially invite
+                  </span>
+                  <span className="px-2 leading-[1.15]" style={{ fontFamily: F.script, color: C.gold, fontSize: "clamp(2rem,5.5vw,2.8rem)" }}>
+                    {guest}
+                  </span>
+                  <span className="text-sm uppercase leading-[1.85] tracking-[0.15em] sm:text-[0.95rem]" style={{ color: C.ink }}>
+                    to celebrate our special day with us
+                  </span>
+                </div>
+              ) : (
+                <p className="max-w-[30ch] text-sm uppercase leading-[1.85] tracking-[0.15em] sm:text-[0.95rem]" style={{ color: C.ink, textWrap: "balance" }}>
+                  request the honour of your presence at the celebration of their marriage
+                </p>
+              )}
               <DiamondDivider />
-              <p className="text-[0.95rem] uppercase tracking-[0.2em]" style={{ fontFamily: F.sans, color: C.green }}>
+              <p className="text-[0.95rem] uppercase tracking-[0.2em]" style={{ fontFamily: F.sans, color: C.primary }}>
                 {inv.dateLong}
               </p>
             </motion.div>
@@ -237,9 +263,18 @@ export default function Invitation() {
             className="group relative mx-auto w-[min(88%,420px)] overflow-hidden"
             style={{ aspectRatio: "4 / 5", borderRadius: "260px 260px 18px 18px", border: "1px solid rgba(199, 162, 75, 0.35)", boxShadow: "0 30px 60px -34px rgba(70,40,30,0.45)", background: "#fff" }}
           >
-            <Photo src={inv.storyPhoto} fit="contain" alt={`Illustration of ${inv.bride} and ${inv.groom}`} />
+            <Photo src={inv.storyPhoto} alt={`${inv.bride} and ${inv.groom}`} />
             <div aria-hidden="true" className="pointer-events-none absolute inset-2.5" style={{ borderRadius: "248px 248px 12px 12px", border: "1px solid rgba(199, 162, 75, 0.45)" }} />
           </Reveal>
+          {inv.storyWidePhoto && (
+            <Reveal
+              className="group relative mx-auto mt-8 w-full max-w-4xl overflow-hidden sm:mt-12"
+              style={{ aspectRatio: "3 / 2", borderRadius: 18, border: "1px solid rgba(199, 162, 75, 0.35)", boxShadow: "0 30px 60px -34px rgba(70,40,30,0.45)", background: "#fff" }}
+            >
+              <Photo src={inv.storyWidePhoto} alt={`${inv.bride} and ${inv.groom} by the sea`} />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-2.5" style={{ borderRadius: 12, border: "1px solid rgba(255, 255, 255, 0.55)" }} />
+            </Reveal>
+          )}
         </section>
       </div>
 
@@ -258,11 +293,11 @@ export default function Invitation() {
               >
                 <span
                   className="mb-1 grid h-16 w-16 place-items-center rounded-full transition-transform duration-300 group-hover:scale-110"
-                  style={{ border: `1px solid ${C.goldLight}`, background: C.bg, color: C.green }}
+                  style={{ border: `1px solid ${C.goldLight}`, background: C.bg, color: C.primary }}
                 >
                   {ev.icon === "rings" ? <RingsIcon /> : <Utensils className="h-7 w-7" strokeWidth={1.3} aria-hidden />}
                 </span>
-                <h3 style={{ fontFamily: F.marcellus, color: C.green, fontSize: "clamp(1.05rem,2.7vw,1.35rem)", lineHeight: 1.25, letterSpacing: "0.08em" }}>{ev.title}</h3>
+                <h3 style={{ fontFamily: F.marcellus, color: C.primary, fontSize: "clamp(1.05rem,2.7vw,1.35rem)", lineHeight: 1.25, letterSpacing: "0.08em" }}>{ev.title}</h3>
                 <div className="tracking-[0.06em]" style={{ fontFamily: F.marcellus, color: C.ink, fontSize: "clamp(0.95rem,2.4vw,1.1rem)" }}>
                   {ev.time}
                 </div>
@@ -287,12 +322,12 @@ export default function Invitation() {
             className="mx-auto flex max-w-xl flex-col items-center gap-3 px-8 pb-10 text-center sm:px-12"
             style={{ ...archCard, paddingTop: "clamp(54px,6vw,78px)" }}
           >
-            <span className="mb-1 grid h-16 w-16 place-items-center rounded-full" style={{ border: `1px solid ${C.goldLight}`, background: C.bg, color: C.green }}>
+            <span className="mb-1 grid h-16 w-16 place-items-center rounded-full" style={{ border: `1px solid ${C.goldLight}`, background: C.bg, color: C.primary }}>
               <Shirt className="h-7 w-7" strokeWidth={1.3} aria-hidden />
             </span>
             <h3
               className="whitespace-pre-line"
-              style={{ fontFamily: F.marcellus, color: C.green, fontSize: "clamp(1.1rem,2.9vw,1.45rem)", lineHeight: 1.3, letterSpacing: "0.08em", textTransform: "uppercase" }}
+              style={{ fontFamily: F.marcellus, color: C.primary, fontSize: "clamp(1.1rem,2.9vw,1.45rem)", lineHeight: 1.3, letterSpacing: "0.08em", textTransform: "uppercase" }}
             >
               {inv.dressCode.title}
             </h3>
@@ -332,12 +367,12 @@ export default function Invitation() {
                 className="flex flex-col items-center gap-3 px-8 py-9 text-center sm:flex-row sm:items-start sm:gap-5 sm:text-left"
                 style={{ background: C.card, border: "1px solid rgba(199, 162, 75, 0.3)", borderRadius: "90px 90px 18px 18px", boxShadow: "0 16px 36px -26px rgba(70,40,30,0.4)" }}
               >
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full" style={{ border: `1px solid ${C.goldLight}`, color: C.green }}>
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full" style={{ border: `1px solid ${C.goldLight}`, color: C.primary }}>
                   <MapPin className="h-7 w-7" strokeWidth={1.3} aria-hidden />
                 </span>
                 <div className="flex flex-col gap-1">
-                  <span style={{ fontFamily: F.script, color: C.sage, fontSize: "1.5rem", lineHeight: 0.9 }}>Venue</span>
-                  <h3 className="uppercase tracking-[0.08em]" style={{ fontFamily: F.marcellus, color: C.green, fontSize: "1.15rem" }}>
+                  <span style={{ fontFamily: F.script, color: C.peach, fontSize: "1.5rem", lineHeight: 0.9 }}>Venue</span>
+                  <h3 className="uppercase tracking-[0.08em]" style={{ fontFamily: F.marcellus, color: C.primary, fontSize: "1.15rem" }}>
                     {inv.venue.name}
                   </h3>
                   <p className="text-[0.96rem]" style={{ color: C.muted }}>
@@ -362,7 +397,7 @@ export default function Invitation() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 self-center rounded-full px-7 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.2em] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
-                style={{ fontFamily: F.sans, background: "linear-gradient(135deg,#587261,#3E5341)", color: C.cream, boxShadow: "0 14px 26px -14px rgba(47,65,55,0.7)" }}
+                style={{ fontFamily: F.sans, background: "linear-gradient(135deg,#C47D64,#9C5A45)", color: C.cream, boxShadow: "0 14px 26px -14px rgba(138,75,57,0.7)" }}
               >
                 <MapPin className="h-4 w-4" strokeWidth={1.6} aria-hidden /> Open in Maps
               </a>
@@ -372,7 +407,11 @@ export default function Invitation() {
       </div>
 
       <div className="relative" style={{ zIndex: 2 }}>
-        <Rsvp />
+        <Rsvp guest={guest} />
+      </div>
+
+      <div className="relative" style={{ zIndex: 2 }}>
+        <Wishes guest={guest} />
       </div>
 
       {/* footer */}
@@ -382,7 +421,7 @@ export default function Invitation() {
             className="relative overflow-hidden px-7 py-14 text-center sm:px-16 sm:py-20"
             style={{
               background:
-                "radial-gradient(120% 80% at 50% 0%, rgba(143,165,139,0.26) 0%, transparent 55%), radial-gradient(100% 78% at 50% 120%, rgba(199,162,75,0.2) 0%, transparent 60%), linear-gradient(165deg,#587261 0%,#2F4137 100%)",
+                "radial-gradient(120% 80% at 50% 0%, rgba(233,168,140,0.26) 0%, transparent 55%), radial-gradient(100% 78% at 50% 120%, rgba(199,162,75,0.2) 0%, transparent 60%), linear-gradient(165deg,#C47D64 0%,#8A4B39 100%)",
               color: C.cream,
               borderRadius: "clamp(40px,8vw,90px) clamp(40px,8vw,90px) 30px 30px",
               boxShadow: "0 40px 80px -44px rgba(70,40,30,0.6)",
@@ -397,12 +436,12 @@ export default function Invitation() {
             <div className="relative">
               <div
                 className="mx-auto mb-8 w-[min(72%,280px)] overflow-hidden"
-                style={{ aspectRatio: "2 / 3", borderRadius: "200px 200px 16px 16px", border: "1px solid rgba(216,190,132,0.6)", boxShadow: "0 24px 48px -24px rgba(10,20,14,0.7)", padding: 6, background: "rgba(255,253,248,0.12)" }}
+                style={{ aspectRatio: "2 / 3", borderRadius: "200px 200px 16px 16px", border: "1px solid rgba(216,190,132,0.6)", boxShadow: "0 24px 48px -24px rgba(90,40,25,0.7)", padding: 6, background: "rgba(255,253,248,0.12)" }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/photos/save-the-date.webp"
-                  alt={`Illustration of ${inv.bride} and ${inv.groom}`}
+                  src={inv.footerPhoto ?? ""}
+                  alt={`${inv.bride} and ${inv.groom}`}
                   className="h-full w-full object-cover"
                   style={{ borderRadius: "194px 194px 11px 11px" }}
                 />

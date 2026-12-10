@@ -31,7 +31,7 @@ export default function Countdown() {
         className="relative px-6 py-16 sm:py-24"
         style={{
           background:
-            "radial-gradient(130% 95% at 50% 0%, rgba(143,165,139,0.28) 0%, transparent 58%), radial-gradient(95% 75% at 50% 122%, rgba(199,162,75,0.18) 0%, transparent 60%), linear-gradient(135deg,#4A6151 0%,#2F4137 100%)",
+            "radial-gradient(130% 95% at 50% 0%, rgba(233,168,140,0.28) 0%, transparent 58%), radial-gradient(95% 75% at 50% 122%, rgba(199,162,75,0.18) 0%, transparent 60%), linear-gradient(135deg,#B0684F 0%,#8A4B39 100%)",
           borderTop: "1px solid rgba(216,190,132,0.45)",
           borderBottom: "1px solid rgba(216,190,132,0.45)",
         }}
@@ -47,7 +47,7 @@ export default function Countdown() {
           style={{ opacity: 0.33 }}
         />
         <Reveal className="relative mx-auto max-w-4xl">
-          <div style={{ fontFamily: F.script, color: C.goldLight, fontSize: "clamp(1.8rem,4vw,2.6rem)" }}>We are getting</div>
+          <div style={{ fontFamily: F.script, color: "#FFE7C4", fontSize: "clamp(1.8rem,4vw,2.6rem)" }}>We are getting</div>
           <h2 className="uppercase tracking-[0.26em]" style={{ fontFamily: F.serif, fontWeight: 600, fontSize: "clamp(1.7rem,3.8vw,2.8rem)" }}>
             Married
           </h2>
@@ -90,7 +90,7 @@ export default function Countdown() {
                   <span className="my-2 h-px w-6 sm:my-2.5 sm:w-8" style={{ background: "rgba(216,190,132,0.7)" }} aria-hidden="true" />
                   <span
                     className="text-[0.5rem] uppercase tracking-[0.12em] sm:text-[0.62rem] sm:tracking-[0.24em]"
-                    style={{ fontFamily: F.sans, color: C.goldLight }}
+                    style={{ fontFamily: F.sans, color: "#FFEFD9" }}
                   >
                     {unit}
                   </span>
@@ -98,7 +98,7 @@ export default function Countdown() {
               );
             })}
           </div>
-          <p className="mt-7 text-[0.72rem] uppercase tracking-[0.32em]" style={{ fontFamily: F.sans, color: "rgba(246, 239, 221, 0.78)" }}>
+          <p className="mt-7 text-[0.72rem] uppercase tracking-[0.32em]" style={{ fontFamily: F.sans, color: "rgba(255, 245, 238, 0.88)" }}>
             Until {inv.dateLong}
           </p>
         </Reveal>
