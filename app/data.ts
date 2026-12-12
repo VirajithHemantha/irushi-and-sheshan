@@ -36,11 +36,10 @@ export const invitation = {
   groomParents: "Mr. & Mrs. Dasanayaka",
 
   // ISO date-time with Sri Lanka offset — drives the countdown & calendar links.
-  // TODO: the ceremony time is not confirmed yet — update the times below and `time` in events.
-  weddingStart: "2026-01-18T09:00:00+05:30",
-  weddingEnd: "2026-01-18T23:00:00+05:30",
-  dateLong: "Sunday, January 18, 2026",
-  dateShort: "18 . 01 . 26",
+  weddingStart: "2027-01-18T10:44:00+05:30",
+  weddingEnd: "2027-01-18T23:00:00+05:30",
+  dateLong: "Monday, January 18, 2027",
+  dateShort: "18 . 01 . 27",
   rsvpBy: "Kindly respond at your earliest convenience",
   maxGuests: 4,
 
@@ -53,8 +52,8 @@ export const invitation = {
   events: [
     {
       icon: "rings",
-      title: "WEDDING CEREMONY",
-      time: "Time to be announced",
+      title: "PORUWA CEREMONY",
+      time: "10.44 AM",
       place: "Saminro Grand Palace",
       detail: "Makola, Kiribathgoda",
     },
