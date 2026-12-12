@@ -4,15 +4,8 @@ import { invitation } from "./data";
 import "./globals.css";
 
 // Fonts are self-hosted from app/fonts so builds never depend on downloading from Google Fonts.
-const cinzel = localFont({
-  src: [
-    { path: "./fonts/cinzel-decorative-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/cinzel-decorative-700-normal.woff2", weight: "700", style: "normal" },
-  ],
-  variable: "--font-cinzel-decorative",
-  display: "swap",
-});
-const mea = localFont({ src: "./fonts/mea-culpa-400-normal.woff2", weight: "400", variable: "--font-mea", display: "swap" });
+const cinzel = localFont({ src: "./fonts/cinzel-400-900-normal.woff2", weight: "400 900", variable: "--font-cinzel", display: "swap" });
+const dancing = localFont({ src: "./fonts/dancing-script-400-700-normal.woff2", weight: "400 700", variable: "--font-script", display: "swap" });
 const montserrat = localFont({ src: "./fonts/montserrat-100-900-normal.woff2", weight: "100 900", variable: "--font-montserrat", display: "swap" });
 const cormorant = localFont({
   src: [
@@ -34,7 +27,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#B0684F" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const fonts = [cinzel, mea, montserrat, cormorant, playfair, marcellus].map((f) => f.variable).join(" ");
+  const fonts = [cinzel, dancing, montserrat, cormorant, playfair, marcellus].map((f) => f.variable).join(" ");
   return (
     <html lang="en" className={`${fonts} h-full antialiased`} style={{ scrollBehavior: "smooth" }}>
       <body className="min-h-full flex flex-col">{children}</body>

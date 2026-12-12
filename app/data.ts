@@ -19,9 +19,9 @@ export const C = {
 
 export const F = {
   body: 'var(--font-sn-body), "Cormorant Garamond", Georgia, serif',
-  script: 'var(--font-mea), "Mea Culpa", cursive',
+  script: 'var(--font-script), "Dancing Script", cursive',
   sans: 'var(--font-montserrat), "Montserrat", sans-serif',
-  deco: 'var(--font-cinzel-decorative), "Cinzel Decorative", serif',
+  deco: 'var(--font-cinzel), "Cinzel", serif',
   serif: 'var(--font-serif), "Playfair Display", serif',
   marcellus: 'var(--font-marcellus), "Marcellus", serif',
 };
