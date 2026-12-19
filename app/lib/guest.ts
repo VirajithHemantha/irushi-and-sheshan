@@ -57,6 +57,8 @@ Please view our wedding invitation and all the event details through the link be
 
 ${link}
 
+Please RSVP before 31st of December.
+
 Your presence would truly mean the world to us, and we would be honored to celebrate this beautiful moment together.
 
 With love,
